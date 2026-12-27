@@ -1,0 +1,1075 @@
+/* ==========================================================================
+   BENiTO Café & Restaurante — Trancoso, Porto Seguro (BA)
+   Arquitetura Editorial Costeira: Papel Areia/Kraft, Terracota Oficial & Palma
+   Layout inédito: Masthead Bilíngue (PT/EN), Hero Widescreen, Ritmos 3-Col,
+   Carta Impressa em 2 Colunas (sem card lateral) & Barra de Reserva Inline
+   ========================================================================== */
+
+:root {
+  /* Paleta fiel à papelaria kraft + terracota oficial do BENiTO */
+  --sand: #f4eee5;
+  --kraft: #e9dfd0;
+  --paper: #faf6f0;
+  --palm: #223026;
+  --palm-elevated: #2b3c30;
+
+  --ink: #221c17;
+  --ink-muted: #665b50;
+  --ink-light: #f6f1e9;
+  --ink-light-muted: #c2cbc4;
+
+  --terracotta: #a85226;
+  --terracotta-hover: #8d421c;
+  --terracotta-soft: rgba(168, 82, 38, 0.1);
+
+  --rule: rgba(34, 28, 23, 0.14);
+  --rule-terracotta: rgba(168, 82, 38, 0.42);
+  --rule-light: rgba(246, 241, 233, 0.16);
+
+  /* Tipografia Editorial Orgânica */
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Curvas ui-motion */
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-move: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-press: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  --wrap: 1180px;
+  --gutter: 32px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--sand);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.58;
+  background-color: var(--sand);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ==========================================================================
+   Botões Pill & Controles (ui-motion)
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  font-size: 0.92rem;
+  font-weight: 500;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 100ms var(--ease-press);
+}
+
+.btn:active {
+  transform: scale(0.98);
+  transition-duration: 0ms;
+}
+
+.btn-terracotta {
+  background-color: var(--terracotta);
+  border: 1px solid var(--terracotta);
+  color: #fcf9f5;
+}
+
+.btn-palm {
+  background-color: var(--palm);
+  border: 1px solid var(--palm);
+  color: var(--ink-light);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1px solid rgba(34, 28, 23, 0.28);
+  color: var(--ink);
+}
+
+.btn-outline-light {
+  background-color: transparent;
+  border: 1px solid rgba(246, 241, 233, 0.36);
+  color: var(--ink-light);
+}
+
+.btn-confirmed {
+  background-color: #275c3e;
+  border-color: #275c3e;
+  color: #f6fbf7;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-terracotta:hover {
+    background-color: var(--terracotta-hover);
+    border-color: var(--terracotta-hover);
+  }
+
+  .btn-palm:hover {
+    background-color: #2f4335;
+    border-color: #2f4335;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--ink);
+    background-color: rgba(34, 28, 23, 0.045);
+  }
+
+  .btn-outline-light:hover {
+    border-color: var(--ink-light);
+    background-color: rgba(246, 241, 233, 0.08);
+  }
+}
+
+/* ==========================================================================
+   Masthead Editorial com Seletor Bilíngue PT | EN
+   ========================================================================== */
+
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background-color: rgba(244, 238, 229, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.masthead-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 78px;
+}
+
+.brand-logo-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brand-logo-svg {
+  width: 144px;
+  height: auto;
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  list-style: none;
+}
+
+.nav-link {
+  font-size: 0.93rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  padding: 6px 0;
+  position: relative;
+  transition: color 160ms ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: var(--terracotta);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms var(--ease-enter);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover {
+    color: var(--ink);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.masthead-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Seletor PT | EN real */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  background-color: var(--kraft);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-pill);
+}
+
+.lang-btn {
+  min-height: 32px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.lang-btn.is-active {
+  background-color: var(--paper);
+  color: var(--terracotta);
+  box-shadow: 0 1px 3px rgba(34, 28, 23, 0.1);
+}
+
+.nav-menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+}
+
+/* Gaveta Mobile 100% Opaca */
+.mobile-drawer {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--sand);
+  box-shadow: 0 22px 44px rgba(34, 28, 23, 0.16);
+  border-bottom: 1px solid var(--rule);
+  padding: 20px var(--gutter) 26px;
+}
+
+.mobile-drawer.is-open {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.mobile-drawer .nav-link {
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Seção 1: Hero Revista Costeira (Título Editorial + Frame 16:9 + Faixa Info)
+   ========================================================================== */
+
+.hero-editorial {
+  padding: 32px 0 60px;
+}
+
+.hero-top {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 32px;
+  align-items: end;
+  margin-bottom: 24px;
+}
+
+.hero-kicker {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 10px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.45rem, 4.5vw, 3.85rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--terracotta);
+}
+
+.hero-aside p {
+  font-size: 0.98rem;
+  line-height: 1.58;
+  color: var(--ink-muted);
+  margin-bottom: 16px;
+}
+
+.hero-aside-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Moldura Fotográfica Widescreen 16:9 */
+.hero-stage {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background-color: var(--paper);
+  box-shadow: 0 24px 56px rgba(34, 28, 23, 0.08);
+}
+
+.hero-photo-wide {
+  aspect-ratio: 16 / 9;
+  max-height: 390px;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--kraft);
+}
+
+.hero-photo-wide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+}
+
+/* Faixa Arquitetônica de Fatos abaixo da foto */
+.hero-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--rule);
+  background-color: var(--paper);
+}
+
+.hero-strip-cell {
+  padding: 16px 20px;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hero-strip-cell:last-child {
+  border-right: none;
+}
+
+.strip-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.strip-value {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--terracotta);
+  flex-shrink: 0;
+}
+
+.status-dot.is-open {
+  background-color: #2f7d4a;
+}
+
+/* ==========================================================================
+   Seção 2: Três Ritmos do Dia em Trancoso (Grid 3 Colunas Fotográfico)
+   ========================================================================== */
+
+.rhythms-section {
+  padding: 78px 0;
+  border-top: 1px solid var(--rule);
+  background-color: var(--kraft);
+}
+
+.section-header-split {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.section-kicker {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 8px;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 3.4vw, 2.85rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.section-heading em {
+  font-style: italic;
+  color: var(--terracotta);
+}
+
+.section-note {
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+  max-width: 420px;
+}
+
+.rhythms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.rhythm-card {
+  background-color: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.rhythm-photo {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--sand);
+}
+
+.rhythm-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms var(--ease-enter);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rhythm-card:hover .rhythm-photo img {
+    transform: scale(1.03);
+  }
+}
+
+.rhythm-body {
+  padding: 22px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.rhythm-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+
+.rhythm-title {
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.rhythm-desc {
+  font-size: 0.94rem;
+  line-height: 1.56;
+  color: var(--ink-muted);
+}
+
+.rhythm-highlight {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Seção 3: Carta Impressa em 2 Colunas (Inspirada na Papelaria do BENiTO)
+   ========================================================================== */
+
+.carta-section {
+  padding: 86px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.carta-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.filter-pill {
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--rule);
+  background-color: var(--paper);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.filter-pill.is-active {
+  background-color: var(--terracotta);
+  border-color: var(--terracotta);
+  color: #fcf9f5;
+}
+
+/* Folha de Cardápio com Moldura Terracota Inspirada no Impresso Oficial */
+.carta-sheet {
+  position: relative;
+  background-color: var(--paper);
+  border: 1px solid var(--rule-terracotta);
+  border-radius: var(--radius-sm);
+  padding: 40px 42px;
+  box-shadow: 0 18px 44px rgba(34, 28, 23, 0.05);
+}
+
+.carta-sheet::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 36px;
+  width: 140px;
+  height: 4px;
+  background-color: var(--terracotta);
+}
+
+.carta-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 38px 54px;
+}
+
+.carta-group.is-hidden {
+  display: none;
+}
+
+.carta-group-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--terracotta);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule-terracotta);
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.carta-group-sub {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.carta-item {
+  padding: 12px 0;
+  border-bottom: 1px dashed rgba(34, 28, 23, 0.14);
+}
+
+.carta-item:last-child {
+  border-bottom: none;
+}
+
+.carta-item-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.carta-item-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.carta-item-price {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--terracotta);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.carta-item-desc {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.carta-footnote {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Seção 4: Duo Gourmet & Vozes de Quem Visita (Faixa Verde-Palma)
+   ========================================================================== */
+
+.duo-section {
+  background-color: var(--palm);
+  color: var(--ink-light);
+  padding: 82px 0;
+}
+
+.duo-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--rule-light);
+  margin-bottom: 38px;
+}
+
+.duo-section .section-kicker {
+  color: #e4a684;
+}
+
+.duo-section .section-heading {
+  color: var(--ink-light);
+}
+
+.duo-section .section-heading em {
+  color: #e4a684;
+}
+
+.duo-stat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 22px;
+  background-color: var(--palm-elevated);
+  border: 1px solid var(--rule-light);
+  border-radius: var(--radius-md);
+}
+
+.duo-stat-num {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 500;
+  line-height: 1;
+  color: #e4a684;
+}
+
+.duo-stat-text {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink-light-muted);
+}
+
+.duo-stat-text strong {
+  display: block;
+  color: var(--ink-light);
+  font-size: 0.96rem;
+}
+
+.quotes-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.quote-card {
+  padding: 24px;
+  background-color: var(--palm-elevated);
+  border: 1px solid var(--rule-light);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.quote-text {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink-light);
+}
+
+.quote-meta {
+  font-size: 0.82rem;
+  color: var(--ink-light-muted);
+}
+
+/* ==========================================================================
+   Seção 5: Reserva Rápida Inline em 3 Passos (Full-Width Bar — Sem Form 2-Col)
+   ========================================================================== */
+
+.booking-section {
+  padding: 84px 0;
+  background-color: var(--sand);
+}
+
+.booking-box {
+  background-color: var(--paper);
+  border: 1px solid var(--rule-terracotta);
+  border-radius: var(--radius-md);
+  padding: 38px 40px;
+}
+
+.booking-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.booking-controls {
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr 1fr 0.8fr;
+  gap: 18px;
+  align-items: end;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.booking-step-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.choice-pill {
+  min-height: 40px;
+  padding: 0 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--rule);
+  background-color: var(--sand);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.choice-pill.is-active {
+  background-color: var(--palm);
+  border-color: var(--palm);
+  color: var(--ink-light);
+}
+
+.booking-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule);
+  background-color: var(--sand);
+  color: var(--ink);
+  font-size: 0.94rem;
+}
+
+.booking-input:focus {
+  outline: none;
+  border-color: var(--terracotta);
+}
+
+.booking-footer-row {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.duo-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.duo-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--terracotta);
+}
+
+.booking-result {
+  margin-top: 20px;
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(34, 48, 38, 0.08);
+  border: 1px solid rgba(34, 48, 38, 0.28);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.booking-result[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   Footer 3 Colunas com Logomarca Oficial
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--kraft);
+  border-top: 1px solid var(--rule);
+  padding: 54px 0 42px;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 36px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.footer-col h4 {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 12px;
+}
+
+.footer-col p,
+.footer-col a {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.footer-col .muted-line {
+  color: var(--ink-muted);
+}
+
+.footer-bottom {
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.83rem;
+}
+
+/* ==========================================================================
+   Responsividade (Desktop -> Tablet -> Mobile 360px)
+   ========================================================================== */
+
+@media (max-width: 1020px) {
+  .hero-top,
+  .rhythms-grid,
+  .carta-columns,
+  .quotes-row,
+  .booking-controls,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-strip-cell:nth-child(2) {
+    border-right: none;
+  }
+
+  .hero-strip-cell:nth-child(3),
+  .hero-strip-cell:nth-child(4) {
+    border-top: 1px solid var(--rule);
+  }
+}
+
+@media (max-width: 780px) {
+  :root {
+    --gutter: 20px;
+  }
+
+  .nav-links,
+  .masthead-right .btn-terracotta {
+    display: none;
+  }
+
+  .nav-menu-toggle {
+    display: inline-flex;
+  }
+
+  .brand-logo-svg {
+    width: 124px;
+  }
+
+  .hero-editorial {
+    padding: 32px 0 52px;
+  }
+
+  .hero-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-strip-cell {
+    border-right: none;
+    border-top: 1px solid var(--rule);
+  }
+
+  .hero-strip-cell:first-child {
+    border-top: none;
+  }
+
+  .carta-sheet,
+  .booking-box {
+    padding: 26px 20px;
+  }
+
+  .carta-sheet::before {
+    left: 20px;
+    width: 100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rhythm-photo img,
+  .btn:active {
+    transition-duration: 0ms;
+  }
+}

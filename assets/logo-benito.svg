@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 108" fill="none" role="img" aria-label="BENiTO — Café &amp; Restaurante">
+  <!-- Barra superior arquitetônica interrompida (fiel ao cardápio oficial em papel kraft) -->
+  <rect x="6" y="4" width="144" height="6" rx="1" fill="#A85226" />
+  <rect x="262" y="4" width="46" height="6" rx="1" fill="#A85226" />
+
+  <!-- Tipografia oficial BENiTO (condensada geométrica em terracota com 'i' pontuado alinhado ao topo) -->
+  <g fill="#A85226">
+    <!-- B -->
+    <path d="M10 18H28C37 18 42 22 42 29C42 34 39 38 34 39.5C40 41 44 45 44 51.5C44 59 38 64 28 64H10V18ZM18 25V37H27C32 37 34.5 34.5 34.5 31C34.5 27.2 32 25 27 25H18ZM18 43.5V57H28C33.5 57 36 54.5 36 50.2C36 46 33.2 43.5 27.5 43.5H18Z" />
+    <!-- E -->
+    <path d="M62 18H92V25.5H70V37H88V44.2H70V56.5H93V64H62V18Z" />
+    <!-- N -->
+    <path d="M111 18H119L137 49.5V18H145V64H137.2L119 32.5V64H111V18Z" />
+    <!-- i (haste + ponto retangular alinhado à linha superior) -->
+    <rect x="171" y="4" width="8.5" height="6.5" rx="1" />
+    <rect x="171" y="18" width="8.5" height="46" rx="1" />
+    <!-- T (barra superior alinhada à linha superior como no impresso oficial) -->
+    <path d="M204 4H241V11.5H226.5V64H218.5V11.5H204V4Z" />
+    <!-- O (formato cápsula alongado característico) -->
+    <path d="M285 17C298.5 17 306 25 306 41C306 57 298.5 65 285 65C271.5 65 264 57 264 41C264 25 271.5 17 285 17ZM285 24.5C276.5 24.5 272.2 29.5 272.2 41C272.2 52.5 276.5 57.5 285 57.5C293.5 57.5 297.8 52.5 297.8 41C297.8 29.5 293.5 24.5 285 24.5Z" />
+  </g>
+
+  <!-- Linha divisória fina -->
+  <line x1="6" y1="76" x2="308" y2="76" stroke="#8C7E71" stroke-opacity="0.45" stroke-width="1.2" />
+
+  <!-- Subtítulo CAFÉ & RESTAURANTE em cinza-pedra quente -->
+  <text
+    x="157"
+    y="99"
+    text-anchor="middle"
+    fill="#6F6256"
+    font-family="'Outfit', 'DM Sans', 'Helvetica Neue', Arial, sans-serif"
+    font-size="16.5"
+    font-weight="500"
+    letter-spacing="4.6"
+  >CAFÉ &amp; RESTAURANTE</text>
+</svg>
